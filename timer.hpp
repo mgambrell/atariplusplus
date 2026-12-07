@@ -21,12 +21,6 @@
 // may use select() on it.
 typedef int AsyncFileHandle;
 
-#ifndef HAS_STRUCT_TIMEVAL
-struct timeval {
-  int tv_sec;       /* Seconds.  */
-  int tv_usec;      /* Microseconds.  */
-};
-#endif
 ///
 
 /// Class Timer
@@ -35,9 +29,11 @@ struct timeval {
 // system. The following implementation is unix.
 class Timer {
   //
-  // This is an abstraction of the timeval structure
-  // in case the os doesn't provide one.
-  struct Timeval : public timeval {
+  // Seconds/microseconds pair. Its own type rather than a subclass of the
+  // OS struct timeval, so this header needs no system time headers.
+  struct Timeval {
+    long tv_sec;
+    long tv_usec;
     //
     // Get the time of the day. This gets implemented by the
     // Os abstraction.
